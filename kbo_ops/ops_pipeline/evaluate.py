@@ -1,5 +1,8 @@
-"""3단계: 모델 성능 평가"""
-
+# ======================================================================================
+# kbo_ops/ops_pipeline/evaluate.py
+#
+# 모델 성능 평가
+# ======================================================================================
 import numpy as np
 import pandas as pd
 from sklearn.model_selection import cross_val_score
@@ -7,7 +10,7 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 
 def evaluate_test(model, X_test, y_test) -> dict:
-    """Test 데이터로 MAE, RMSE, R²를 계산한다."""
+    """Test 데이터로 MAE, RMSE, R2를 계산한다."""
     y_pred = model.predict(X_test)
     return {
         "Test MAE": mean_absolute_error(y_test, y_pred),
@@ -17,7 +20,7 @@ def evaluate_test(model, X_test, y_test) -> dict:
 
 
 def evaluate_cv(model, X, y, cv) -> dict:
-    """K-Fold 교차검증으로 R², MAE 평균/표준편차를 계산한다."""
+    """K-Fold 교차검증으로 R2, MAE 평균/표준편차를 계산한다."""
     cv_r2 = cross_val_score(model, X, y, cv=cv, scoring="r2")
     cv_mae = -cross_val_score(model, X, y, cv=cv, scoring="neg_mean_absolute_error")
     return {

@@ -1,5 +1,8 @@
-"""2단계: 데이터 분할 & 모델 학습"""
-
+# ======================================================================================
+# kbo_ops/ops_pipeline/models.py
+#
+# 데이터 분할 & 모델 학습
+# ======================================================================================
 import pandas as pd
 from sklearn.model_selection import train_test_split, KFold
 from sklearn.linear_model import LinearRegression
